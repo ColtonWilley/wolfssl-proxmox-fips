@@ -35,6 +35,13 @@ For separate local LUKS volumes, follow the
 [LUKS deployment guide](../storage-cluster/WOLFSSL-PROXMOX-FIPS-DEPLOYMENT-LUKS.md)
 with its ext4/LVM boot layout.
 
+For the separate [experimental encrypted host-root path](../_foundation/WOLFSSL-PROXMOX-FIPS-ENCRYPTED-ZFS-ROOT.md),
+complete this section's stock Ceph preparation first, then follow that guide's
+shared Foundation preparation and experimental package selection. Finish its
+actual root-boot checks before returning here for cluster/Ceph initialization.
+That evaluation path uses the root integration and compatible wolfZFS modules;
+the encrypted guest-ZFS metapackage remains conflicting.
+
 ## 2. Install and activate the wolfSSL integration
 
 Complete [Foundation](../_foundation/WOLFSSL-PROXMOX-FIPS-FOUNDATION.md) on every node. Select
