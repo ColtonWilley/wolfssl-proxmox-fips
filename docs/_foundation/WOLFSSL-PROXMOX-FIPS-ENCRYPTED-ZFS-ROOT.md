@@ -27,7 +27,7 @@ command and inspect the state; disk creation and copy phases are not replayable.
   This procedure never partitions those OSD disks.
 - Secure Boot through the signed shim/GRUB path, console access for MOK enrollment
   and attended unlock, and independently verified ECDSA administrative SSH access.
-- A Linux management host with Python 3, OpenSSH and separately mounted encrypted
+- A Linux management host with OpenSSH and separately mounted encrypted
   primary and recovery custody volumes. Verify their encryption, separate backing
   devices and recovery access using the site's storage controls before proceeding.
   They must remain outside both Proxmox filesystems and their boot disks.
@@ -183,7 +183,8 @@ test "$(cat /proc/sys/crypto/fips_enabled)" = 1
 grep -Fx ENABLED=no /etc/wolfssl-fips/zfs-root.conf
 test "$(zfs get -H -o value encryption "$(findmnt -n -o SOURCE --target /)")" = off
 mokutil --sb-state | grep -Fx 'SecureBoot enabled'
-wolfssl-fips-zfs-root-prepare --check
+zfs version
+modinfo -F version libwolfssl
 if wolfssl-fips-pve-verify; then
   verifier_status=0
 else
@@ -192,11 +193,10 @@ fi
 printf 'Provisioning-source verifier status: %s\n' "$verifier_status"
 ```
 
-Require the readiness helper to return zero and report the intended kernel,
-wolfZFS/SPL/LinuxKM and provider/private-RNG checks. Review the verifier output:
-the disabled plaintext source is not an accepted encrypted root. Only ordinary
-unconfigured-storage failures described in Foundation may remain at this stage.
-Resolve every kernel, provider, signing, SSH or readiness failure. Use `--login`
+Confirm that the loaded kernel and wolfZFS/SPL/LinuxKM match the installed packages.
+Review the verifier output and allow only the ordinary unconfigured-storage
+results described in Foundation for this temporary source.
+Resolve kernel, provider, signing and SSH failures before provisioning. Use `--login`
 separately at an interactive terminal when checking management credentials; its
 password prompt reads `/dev/tty`.
 
@@ -265,7 +265,7 @@ through UEFI GRUB. The OSD disk is not an argument to any write command.
 ```sh
 for disk in "$target_a" "$target_b"; do
   sgdisk -a1 -n1:34:2047 -t1:EF02 "$disk"
-  sgdisk -n2:2048:+512M -t2:EF00 "$disk"
+  sgdisk -n2:2048:+1G -t2:EF00 "$disk"
   sgdisk -n3:0:0 -t3:BF01 "$disk"
   blockdev --rereadpt "$disk"
 done
@@ -277,16 +277,26 @@ sgdisk --print "$target_b"
 lsblk -b -o PATH,SIZE,PARTTYPE,FSTYPE,UUID "$target_a" "$target_b" "$osd"
 ```
 
-Require unique GPTs, two 512MiB VFAT ESPs with distinct UUIDs, and two ZFS members.
+Require unique GPTs, two 1 GiB VFAT ESPs with distinct UUIDs, and two ZFS
+members. The ESPs need room for staging and retaining approved boot pairs.
 Do not rerun this phase over partial state; inspect it first.
 
 ## 4. Retain the new wrapping key outside Proxmox
 
-**Management host:** Save the accompanying [key receiver](scripts/receive-root-key.py)
-from the authenticated guide bundle. The receiver sends native generator stdout
-directly to one exclusive mode0600 file, fsyncs it and its mode0700 directory, and
-reports only public status. It never prints, hashes or measures the key. A failed
-transfer leaves a quarantined destination; do not reuse that file or its key.
+**Management host:** Use your site's key-generation and custody procedure to
+obtain a random 256-bit wrapping key as 64 hexadecimal digits. The key must
+remain available independently of the Proxmox root and its boot disks. Keep a
+separately accessible recovery copy.
+
+The example below uses the standard OpenSSL CLI on the provisioning node with
+the configuration shipped by the `wolfprovider-fips` package. Keep the packaged
+configuration and the Foundation APT preferences in place. If your site uses
+different OpenSSL settings or key-generation tooling, apply and maintain those
+settings through your site's provisioning process.
+
+The example writes directly over verified SSH into a new protected file.
+Confirm the custody locations before running it. Quarantine any destination
+left by a failed generation or transfer.
 
 Prepare a root-owned SSH configuration with the ECDSA administrative identity
 already authorized by Foundation. Use the verified `known_hosts` established
@@ -322,7 +332,7 @@ Keep multiplexing disabled so key generation, transfer and source reconnection
 perform fresh SSH host checks. Do not weaken host-key checking to make that
 connection succeed. Confirm the
 encrypted primary/recovery mounts and distinct backing devices, then create
-protected custody directories. Replace the mountpoints and receiver path below.
+protected custody directories. Replace the mountpoints and filenames below.
 Neither mount may be the source or target Proxmox filesystem.
 
 ```sh
@@ -346,10 +356,16 @@ recovery_dir="$recovery_mount/zfs-root-keys"
 install -d -o0 -g0 -m0700 "$custody_dir" "$recovery_dir"
 key_file="$custody_dir/<new-root-key-file>"
 recovery_file="$recovery_dir/<new-root-key-file>"
-receiver=/root/<guide-assets>/receive-root-key.py
-source_boot_id=$(ssh -T -F "$ssh_config" "$source_host" cat /proc/sys/kernel/random/boot_id)
-python3 "$receiver" --ssh-config "$ssh_config" --source "$source_host" \
-  --destination "$key_file" --expected-source-boot-id "$source_boot_id"
+test ! -e "$key_file"
+test ! -L "$key_file"
+(
+  set -C
+  ssh -T -F "$ssh_config" "$source_host" \
+    'OPENSSL_CONF=/etc/wolfprovider/openssl.cnf /usr/bin/openssl rand -provider wolfprov -propquery provider=wolfprov -hex 32' \
+    </dev/null > "$key_file"
+)
+sync -f "$key_file"
+sync -f "$custody_dir"
 test ! -e "$recovery_file"
 (set -C; cat "$key_file" > "$recovery_file")
 chmod 0600 "$recovery_file"
@@ -368,7 +384,7 @@ protected input. Guest/PBS backups do not contain this root wrapping key.
 ## 5. Create fresh native pool/dataset keys under the active stack
 
 On the source, save the public creation command below with the same final-device
-identities and pool name. It repeats readiness, consumes the key only through
+identities and pool name. It consumes the key only through
 native ZFS stdin, then immediately replaces the temporary stdin keylocation with
 `prompt` before any OS copy. New pool and dataset master keys are therefore
 created while the intended stack is active; this is not a stock-pool rewrap.
@@ -380,8 +396,6 @@ cat > /root/root-provisioning/create-target-pool.sh <<'SH'
 set -euo pipefail
 set +x
 ulimit -c 0
-unset LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF_INCLUDE OPENSSL_TRACE
-export OPENSSL_CONF=/etc/wolfprovider/openssl.cnf
 test "$(cat /proc/sys/kernel/core_pattern)" = core.disabled
 test "$(cat /proc/sys/fs/suid_dumpable)" = 0
 swap_devices=$(swapon --noheadings --show=NAME)
@@ -390,7 +404,6 @@ target_a=/dev/disk/by-id/<empty-final-boot-disk-a>
 target_b=/dev/disk/by-id/<empty-final-boot-disk-b>
 target_pool=rootpool
 target_root=/mnt/new-zfs-root
-wolfssl-fips-zfs-root-prepare --check </dev/null
 test ! -e "$target_root"
 pool_names=$(zpool list -H -o name)
 while IFS= read -r pool_name; do
@@ -831,8 +844,7 @@ conflicting guest-ZFS metapackage.
 The exercised update procedure covers reviewed root-integration and common
 configuration changes within the same kernel cohort. A transition to a different
 kernel, module or provider requires a separately qualified vendor cohort and
-successful encrypted-root boot test before use. These instructions do not
-qualify arbitrary future kernel updates or direct boot from a saved archive.
+successful encrypted-root boot test before use.
 
 ```sh
 set -euo pipefail
@@ -865,8 +877,9 @@ proxmox-boot-tool status
 reboot
 ```
 
-Require the updater to validate both ESPs and pin the intended cohort. Reboot
-through the attended prompt, then repeat section 10 and the Ceph deployment's
+Require the updater to publish the selected pair on both ESPs. Use the
+`wolfSSL encrypted ZFS root` entry in the managed GRUB menu and attend the
+prompt. Repeat section 10 and the Ceph deployment's
 health/data checks before returning the node to service. A successful oneshot
 boot service is normally inactive afterward; inspect its native result rather
 than requiring an active service state.
@@ -882,11 +895,12 @@ dpkg --configure wolfssl-fips-pve-zfs-root
 /usr/lib/wolfssl-fips-pve-config/zfs-root-check
 ```
 
-Do not force package state, disable root policy, remove the protected root package
-or select a stock kernel to bypass a rejected cohort. Keep the accepted recovery
-kernel/initramfs/cohort and matching signed module packages; do not delete their
-state manually. The ordinary guide's manual kernel-pin and unused-Foundation
-stock-return procedures do not apply to active encrypted root.
+Keep the accepted recovery pair and matching signed module packages. When the
+managed menu offers `wolfSSL encrypted ZFS root recovery`, that entry boots the
+saved pair with the same attended prompt. Use it to recover access and repair
+the package transaction. Return to the normal entry and repeat section 10 before
+resuming service. Leave kernel selection and menu files under package management
+while this root policy is active.
 
 ## 12. Preserve recovery access and check the mirror
 

@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,6 +87,36 @@ class ProvisioningGuardsTests(unittest.TestCase):
     def expect_continued(self, result):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(PROTECTED, result.stdout)
+
+    def test_standard_key_command_retains_existing_file_and_stops_on_transfer_failure(self):
+        command = between(section(4), 'recovery_file="$recovery_dir/<new-root-key-file>"\n',
+                          'sync -f "$key_file"')
+        ssh = '''ssh() {
+  test "$1" = -T && test "$2" = -F && test "$3" = fixture.config &&
+    test "$4" = source && test "$5" = \
+      'OPENSSL_CONF=/etc/wolfprovider/openssl.cnf /usr/bin/openssl rand -provider wolfprov -propquery provider=wolfprov -hex 32' ||
+    exit 97
+  printf 'PUBLIC_GENERATION_FIXTURE\n'
+  return "$transfer_status"
+}
+'''
+        for existing, transfer_status, expected in ((False, 0, 0), (True, 0, 1), (False, 7, 7)):
+            with self.subTest(existing=existing, transfer_status=transfer_status), tempfile.TemporaryDirectory() as directory:
+                key = Path(directory) / 'public-fixture'
+                if existing:
+                    key.write_text("PUBLIC_EXISTING_FIXTURE\n")
+                script = (self.guide_strict_setup(command) + 'umask 077\n' + ssh +
+                          f'key_file={shlex.quote(str(key))}\n' +
+                          f'ssh_config=fixture.config\nsource_host=source\ntransfer_status={transfer_status}\n' +
+                          command + f"\nprintf '%s\\n' {PROTECTED}\n")
+                result = subprocess.run(['bash', '--noprofile', '--norc'], input=script,
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertEqual(PROTECTED in result.stdout, expected == 0)
+                self.assertNotIn('PUBLIC_GENERATION_FIXTURE', result.stdout)
+                self.assertEqual(key.read_text(), 'PUBLIC_EXISTING_FIXTURE\n' if existing else 'PUBLIC_GENERATION_FIXTURE\n')
+                if not existing:
+                    self.assertEqual(key.stat().st_mode & 0o777, 0o600)
 
     def test_active_package_transaction_stops_before_service_shutdown(self):
         self.expect_stopped(self.run_guard(PACKAGE_GUARD, 'pgrep',
