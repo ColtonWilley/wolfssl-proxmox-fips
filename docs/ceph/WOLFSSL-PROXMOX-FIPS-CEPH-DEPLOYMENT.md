@@ -31,8 +31,9 @@ guest storage on the same node is outside this guide's coverage. For public FIPS
 with an unencrypted ZFS RAID1 root, follow Foundation's
 [boot-mirror evaluation](../_foundation/WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#evaluate-a-zfs-boot-mirror-on-a-ceph-node).
 Retain stock ZFS for boot; use separate devices for the encrypted OSDs.
-Separate local LUKS volumes are supported with the additional
-[LUKS metapackage and configuration](../storage-cluster/WOLFSSL-PROXMOX-FIPS-DEPLOYMENT-LUKS.md).
+For separate local LUKS volumes, follow the
+[LUKS deployment guide](../storage-cluster/WOLFSSL-PROXMOX-FIPS-DEPLOYMENT-LUKS.md)
+with its ext4/LVM boot layout.
 
 ## 2. Install and activate the wolfSSL integration
 
@@ -44,10 +45,11 @@ cryptsetup integration for encrypted OSDs; OSD encryption alone does not require
 metapackage. Complete SSH preparation, signing-key enrollment where required, reboot and
 verification before continuing.
 
-If install media retains the LUKS metapackage without standalone local volumes, complete
-Foundation's [checker prerequisite](../_foundation/WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#5-install-the-packages).
-Check 23 then skips the absent standalone configuration; this does not skip Ceph OSD
-encryption verification.
+For the Ready ZFS boot-mirror evaluation with both metapackages retained, leave standalone
+local LUKS volumes unconfigured and follow Foundation's
+[checker prerequisite](../_foundation/WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#5-install-the-packages).
+Check 23 must warn about the absent standalone configuration. Check 24 still verifies
+Ceph OSD encryption after OSD creation.
 
 Use the same channel on all nodes. FIPS Ready is not a FIPS-validated module; the licensed
 channel's applicability remains subject to the module Security Policy as described in Foundation.

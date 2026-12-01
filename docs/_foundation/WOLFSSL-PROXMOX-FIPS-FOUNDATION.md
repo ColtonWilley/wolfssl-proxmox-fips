@@ -82,9 +82,10 @@ boot pool. Do not install `wolfssl-fips-pve-zfs`, `wolfzfs-kmod` or
 `wolfssl-fips-pve-apt-zfs` for this layout. Those packages select encrypted wolfZFS guest
 storage. Ceph alone provides OSD encryption. To reproduce an install-media selection that
 also includes the LUKS metapackage, use the Ceph-plus-LUKS row in section 5. The additional
-metapackage does not encrypt the root or require creating standalone local volumes;
-this retained-LUKS case requires the checker correction described there. Configure
-standalone LUKS volumes only when separate local encrypted storage is needed.
+metapackage may remain installed in this evaluation with zero standalone local LUKS
+volumes. This retained-LUKS case requires the checker correction described there.
+Use the separate LUKS deployment guide with its ext4/LVM boot layout if you need
+standalone LUKS volumes.
 
 An ISO builder should select the boot filesystem independently of the encrypted guest-storage
 profile: allow installer ZFS RAID1 with the Ceph profile, while retaining the guard against
@@ -251,16 +252,13 @@ encrypted ZFS guest storage. They are not required merely because ZFS packages a
 For encrypted ZFS guest storage, confirm both pin packages were installed in section 3.
 
 For the Ready ZFS boot-mirror evaluation, use the Ceph row, or the Ceph-plus-LUKS row to
-reproduce media that includes both metapackages. Use only the general preference package;
-the LUKS metapackage does not select wolfZFS. Configure separate local LUKS volumes with
-the LUKS guide only if they are needed. If none are configured, use a
-`wolfssl-fips-pve-config` release whose checker distinguishes Ceph-managed OSDs from
-standalone local volumes. Check 23 must report
-that standalone checks are skipped because none are configured; check 24 must still verify
-the encrypted Ceph OSDs after cluster creation. If the installed checker instead demands
-local crypttab volumes, unlock units, mounts or backup staging, obtain the corrected package
-from wolfSSL before using the retained-LUKS case. Do not ignore these failures or create
-an unrelated local volume to satisfy them.
+reproduce media that includes both metapackages. Use only the general preference package,
+reserve the data disks for encrypted Ceph OSDs and leave standalone local LUKS volumes
+unconfigured. With both metapackages installed and no standalone LUKS configuration,
+check 23 must report a warning about the missing standalone configuration. Check 24 must
+still verify the encrypted Ceph OSDs after cluster creation. Obtain the corrected
+`wolfssl-fips-pve-config` from wolfSSL if check 23 skips this case or demands local
+crypttab volumes, unlock units, mounts or backup staging.
 
 On every node, also install the compatible backup clients and SSH packages:
 
