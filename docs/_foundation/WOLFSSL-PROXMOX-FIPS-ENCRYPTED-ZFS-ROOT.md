@@ -754,9 +754,11 @@ poweroff
 
 After ordinary shutdown, physically exclude both temporary source disks before
 the first final-root boot. Retain them offline as provisioning recovery until
-target acceptance. Boot through the final managed GRUB ESPs. Submit the retained
-key only through the native attended prompt using the site's controlled secret-entry
-process. Keep input and private session output out of terminal recordings and logs.
+target acceptance. Boot a final managed GRUB ESP and select `wolfSSL encrypted ZFS
+root`. Confirm that the native attended prompt names the expected encryption root
+before entering the wrapping key. Stop and inspect the ESP if the menu or prompt
+differs. Use the site's controlled secret-entry process and keep input and private
+session output out of terminal recordings and logs.
 
 ## 10. Accept the actual target root before Ceph configuration
 
