@@ -269,8 +269,9 @@ still verify the encrypted Ceph OSDs after cluster creation. Obtain the correcte
 `wolfssl-fips-pve-config` from wolfSSL if check 23 skips this case or demands local
 crypttab volumes, unlock units, mounts or backup staging.
 
-For NFS, the metapackage includes the common integration, Kerberos packages and
-`rpc.gssd` configuration. After reboot, prepare credentials and storage using the
+For NFS, add `nfs` to the existing wolfSSL APT `Components:` line and run `apt update`
+before installing the metapackage. It includes the common integration, Kerberos packages
+and `rpc.gssd` configuration. After reboot, prepare credentials and storage using the
 [NFS guide](../storage-cluster/WOLFSSL-PROXMOX-FIPS-DEPLOYMENT-NFS.md#1-prepare-every-client).
 
 On every node, also install the compatible backup clients and SSH packages:
