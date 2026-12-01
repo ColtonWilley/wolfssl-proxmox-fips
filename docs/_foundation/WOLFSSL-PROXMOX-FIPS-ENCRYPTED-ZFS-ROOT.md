@@ -1063,6 +1063,13 @@ the accepted cohort. Check known data written while the member was absent.
 Preserve and investigate any error; never clear counters to make these checks
 pass. Resilvering ZFS does not repair or synchronize an ESP independently.
 
+If a return boot leaves an import-time checksum counter after a zero-error
+resilver and scrub, capture `zpool status -P` and the relevant public event
+metadata. Once the cause has been diagnosed as the known stock ZFS import
+behavior, perform one ordinary attended cold boot with both synchronized
+original members present. Repeat the root checks and known-data readback.
+Keep the original failed result and investigate any recurring error.
+
 ### 12.2 Verify the recovered member on a disposable evaluation node
 
 Before relying on recovery, test it without production guests or data. While one
