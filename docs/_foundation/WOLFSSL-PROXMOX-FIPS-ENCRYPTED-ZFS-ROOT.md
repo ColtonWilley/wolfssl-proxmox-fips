@@ -34,11 +34,8 @@ command and inspect the state; disk creation and copy phases are not replayable.
 - No active swap on the source or management host during private operations.
   Disable piped core collectors and process dumps as specified below. Do not use
   terminal/session recording for private input.
-- A coherent experimental package bundle and checksum manifest obtained through
-  wolfSSL's authenticated evaluation delivery. Authenticate the manifest using
-  the delivery instructions before checking its hashes. The experimental packages
-  are not assumed to be available from public APT. Do not use unsigned APT sources
-  or substitute an unverified download.
+- Access to the signed wolfSSL FIPS Ready APT repository. This evaluation uses
+  Proxmox VE 9.2.32 and the `encrypted-root` component.
 
 The temporary source is plaintext provisioning media. Encryption of the final
 root does not erase it. Retain it offline until acceptance, then retire it under
@@ -51,16 +48,38 @@ it consistently if required. The root dataset is `rootpool/ROOT/pve-1`; the sibl
 
 ## 1. Prepare and boot the provisioning source
 
+Save the [Proxmox 9.2.32 evaluation preferences](scripts/pve-9.2.32-evaluation.pref),
+the [initial cohort checksums](scripts/encrypted-root-9.2.32-SHA256SUMS) and the
+[package selection verifier](scripts/verify-evaluation-selection.py) from this
+guide at `/root/<guide-assets>/`. The preferences select versions from the
+Proxmox-signed 9.2.32 snapshot using the ordinary Proxmox repository. Debian
+and Debian security keep their normal package priorities. Install the
+preferences before updating the fresh Proxmox source. Require Proxmox VE
+9.2.32 as both the installed and candidate version when continuing.
+
+```sh
+set -euo pipefail
+assets=/root/<guide-assets>
+printf '%s  %s\n' 496ac7ecfbbc5c8ec30accfad89269fbe58894c2ecd6bac35835837f5a6de478 \
+  "$assets/pve-9.2.32-evaluation.pref" | sha256sum --strict -c -
+install -o root -g root -m 0644 "$assets/pve-9.2.32-evaluation.pref" \
+  /etc/apt/preferences.d/70-proxmox-9.2.32-evaluation.pref
+apt update
+test "$(apt-cache policy pve-manager | awk '/Candidate:/ {print $2}')" = 9.2.32
+test "$(dpkg-query -W -f='${Version}' pve-manager)" = 9.2.32
+```
+
 Complete [Ceph package preparation](../ceph/WOLFSSL-PROXMOX-FIPS-CEPH-DEPLOYMENT.md#1-prepare-the-ceph-packages)
 before adding the wolfSSL source. Do not initialize Ceph yet. Follow Foundation
 [SSH preparation](WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#2-prepare-ssh-access),
 [repository authentication](WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#3-add-the-repository-and-preferences)
-and [MOK enrollment preparation](WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#4-enroll-the-kernel-signing-key),
-selecting only FIPS Ready and `Components: main ceph-tentacle`.
+and [MOK enrollment preparation](WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#4-enroll-the-kernel-signing-key).
+Use the FIPS Ready repository with `Components: main ceph-tentacle encrypted-root`
+on this evaluation node.
 
-For this root profile, install both preference packages in their own transaction,
-before any ZFS replacement. Use the experimental selection below in place of
-Foundation's ordinary section-5 storage-profile selection.
+Install both preference packages in their own transaction, before any ZFS
+replacement. Use the experimental selection below in place of Foundation's
+ordinary section-5 storage-profile selection.
 
 ```sh
 set -euo pipefail
@@ -69,31 +88,35 @@ apt install wolfssl-fips-pve-apt wolfssl-fips-pve-apt-zfs
 apt update
 ```
 
-Stage the authenticated evaluation bundle at `/root/<evaluation-bundle>`. It must
-be root-owned, with no group/world-writable members or symlinked paths, and
-contain exactly one selected `.deb` for each of the ten package patterns below,
-plus `SHA256SUMS`. Obtain the expected digest of that manifest through the
-authenticated vendor delivery and replace the placeholder below. Debug packages
-and other revisions belong outside this directory. The versioned signed kernel
-payload is unchanged; it is included to bind the complete selected cohort.
-Save the accompanying public [selection verifier](scripts/verify-evaluation-selection.py)
-from the authenticated guide bundle at `/root/<guide-assets>/`. The checksum
-manifest may also cover public provenance/authentication files; keep those files
-and their relative paths intact.
-
-The delivery must include compatible rebuilt `libpve-common-perl`,
-`libpve-access-control` and `libpve-rs-perl` packages for the current Proxmox
-baseline. These three packages are part of the authenticated selection below;
-do not assume that the public repository already provides the revisions required
-by this evaluation. Obtain one complete delivery and its independently supplied
-manifest digest. Do not add packages to an older bundle or reuse its manifest
-digest for a changed selection.
+Download the initial ten-package cohort from the signed APT sources into an
+empty, root-owned directory. The checksum file from this guide binds the
+download to the tested release.
 
 ```sh
 set -euo pipefail
 bundle=/root/<evaluation-bundle>
+test ! -L "$bundle"
+install -d -m 0700 "$bundle"
+test "$(realpath -e "$bundle")" = "$bundle"
+test "$(stat -c '%u:%a' "$bundle")" = 0:700
 cd "$bundle"
-checksums_sha256='<authenticated-sha256sums-sha256>'
+bundle_members=$(find . -mindepth 1 -maxdepth 1 -print)
+test -z "$bundle_members"
+install -o root -g root -m 0644 /root/<guide-assets>/encrypted-root-9.2.32-SHA256SUMS SHA256SUMS
+checksums_sha256=40aea7455a014a2afc9ed120c9a5ac663d2e7fb4026eaf927c4bcc3a16c93692
+evaluation_versions=(
+  libpve-access-control=9.2.2+wolfauth1
+  libpve-common-perl=9.2.12+wolfauth2
+  libpve-rs-perl=0.16.3+wolfmd51
+  proxmox-kernel-7.0.14-23+wolfcrng11-pve=7.0.14-23
+  proxmox-kernel-wolfcrng=7.0.14-23+wolfcrng11+zfsroot20261118.2
+  wolfssl-fips-kmod-7.0.14-23+wolfcrng11-pve=5.9.1-1+fipsready1+zfsroot20261118.2
+  wolfssl-fips-pve-config=1.0.28-1~ezr20261201.1
+  wolfssl-fips-pve-zfs-root=0.1.0-1~ezr20261201.1
+  wolfzfs-kmod-7.0.14-23+wolfcrng11-pve=2.4.4-1+wolfzfs3+zfsroot20261118.2
+  wolfzfs-kmod=7.0.14-23+wolfcrng11+zfsroot20261118.2
+)
+apt-get download "${evaluation_versions[@]}"
 evaluation_packages=(
   "$bundle"/proxmox-kernel-[0-9]*+wolfcrng*-pve_*_amd64.deb
   "$bundle"/wolfssl-fips-kmod-*_amd64.deb
@@ -167,8 +190,7 @@ includes its cryptsetup integration. Do not create or enable source root policy.
 The separate evaluation preference file pins only the ten authenticated package
 versions, leaving the published general preferences in place. It prevents a later
 upgrade from selecting older published builds in place of this evaluation cohort.
-Replace these exact pins only as part of a new approved, authenticated complete
-delivery. A metadata-query failure leaves the existing preference file untouched;
+Replace these exact pins when moving to a new qualified evaluation cohort. A metadata-query failure leaves the existing preference file untouched;
 inspect the retained hidden temporary file rather than installing its partial contents.
 
 Attend any queued MOK enrollment using [Foundation section 6](WOLFSSL-PROXMOX-FIPS-FOUNDATION.md#6-reboot-and-verify).
@@ -942,8 +964,8 @@ proxmox-boot-tool status
 
 Follow [Node Maintenance](../_shared/WOLFSSL-PROXMOX-FIPS-NODE-CONFIGURATION.md#1-update-the-installed-packages)
 for preferences, maintenance windows and transaction review, using only updates
-approved for this experimental cohort. For evaluation-bundle updates, authenticate
-the new delivery and repeat section 1's manifest/package-selection/APT commands;
+approved for this experimental cohort. For a newer qualified cohort, follow the update
+instructions for its signed APT package selection;
 do not rerun its disabled-source policy or provisioning probe checks on active root.
 
 After APT completes, run the normal updater explicitly, including after a

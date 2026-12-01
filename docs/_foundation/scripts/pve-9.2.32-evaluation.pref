@@ -1,0 +1,2723 @@
+# Approved Proxmox VE 9.2.32 evaluation policy
+# Package versions come from the Proxmox-signed November 24, 2026 package index.
+# Debian, Debian security and the WolfSSL repositories retain their own policies.
+
+Package: amd64-microcode
+Pin: version 3.20251202.1~bpo13+1
+Pin-Priority: 990
+
+Package: apparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: apparmor-notify
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: apparmor-profiles
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: apparmor-utils
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: ceph
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-base
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-common
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-exporter
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-fuse
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-grafana-dashboards
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-immutable-object-cache
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mds
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-cephadm
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-dashboard
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-diskprediction-local
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-k8sevents
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-modules-core
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mgr-rook
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-mon
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-osd
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-prometheus-alerts
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-resource-agents
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-test
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: ceph-volume
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: cephadm
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: cephfs-mirror
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: cephfs-shell
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: cephfs-top
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: chrony
+Pin: version 4.8-4~bpo13+2
+Pin-Priority: 990
+
+Package: corosync
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: corosync-doc
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: corosync-notifyd
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: corosync-vqsim
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: dab
+Pin: version 3.9.2
+Pin-Priority: 990
+
+Package: dh-apparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: dmeventd
+Pin: version 2:1.02.205-2+pmx1
+Pin-Priority: 990
+
+Package: dmsetup
+Pin: version 2:1.02.205-2+pmx1
+Pin-Priority: 990
+
+Package: firmware-sof-signed
+Pin: version 2026.09.2-1
+Pin-Priority: 990
+
+Package: fonts-font-logos
+Pin: version 1.0.1-3
+Pin-Priority: 990
+
+Package: fonts-phosphor-icons
+Pin: version 2.1.0-2
+Pin-Priority: 990
+
+Package: frr
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: frr-doc
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: frr-pythontools
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: frr-rpki-rtrlib
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: frr-snmp
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: frr-test-tools
+Pin: version 10.6.1-1+pve3
+Pin-Priority: 990
+
+Package: fwupd
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-amd64-signed
+Pin: version 1:1.9+1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-amd64-signed-template
+Pin: version 1:1.9-1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-doc
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-tests
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-unsigned
+Pin: version 1:1.9-1+pmx1
+Pin-Priority: 990
+
+Package: fwupd-unsigned-dev
+Pin: version 1:1.9-1+pmx1
+Pin-Priority: 990
+
+Package: gir1.2-fwupd-2.0
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: grub-common
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-coreboot
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-coreboot-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-amd64
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-amd64-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-amd64-signed
+Pin: version 1+2.12+9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-amd64-signed-template
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-amd64-unsigned
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-ia32
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-ia32-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-efi-ia32-unsigned
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-emu
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-firmware-qemu
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-ieee1275
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-ieee1275-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-linuxbios
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-pc
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-pc-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-rescue-pc
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-theme-starfield
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-xen
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-xen-bin
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub-xen-host
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: grub2-common
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: ifupdown2
+Pin: version 3.3.0-1+pmx14
+Pin-Priority: 990
+
+Package: ksm-control-daemon
+Pin: version 1.5-1
+Pin-Priority: 990
+
+Package: libapache2-mod-apparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: libapparmor-dev
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: libapparmor1
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: libcephfs-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libcephfs-java
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libcephfs-jni
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libcephfs2
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libcfg-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcfg7
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcmap-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcmap4
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcorosync-common-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcorosync-common4
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcpg-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcpg4
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libcrypt-openssl-rsa-perl
+Pin: version 0.35-1.1
+Pin-Priority: 990
+
+Package: libdevmapper-dev
+Pin: version 2:1.02.205-2+pmx1
+Pin-Priority: 990
+
+Package: libdevmapper-event1.02.1
+Pin: version 2:1.02.205-2+pmx1
+Pin-Priority: 990
+
+Package: libdevmapper1.02.1
+Pin: version 2:1.02.205-2+pmx1
+Pin-Priority: 990
+
+Package: libfwupd-dev
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: libfwupd3
+Pin: version 2.0.20-1~deb13u1+pmx1
+Pin-Priority: 990
+
+Package: libjs-extjs
+Pin: version 7.0.0-9
+Pin-Priority: 990
+
+Package: libjs-qrcodejs
+Pin: version 1.20230525-pve1
+Pin-Priority: 990
+
+Package: libjs-sencha-touch
+Pin: version 2.4.2-1
+Pin-Priority: 990
+
+Package: libknet-dev
+Pin: version 1.36-pve1
+Pin-Priority: 990
+
+Package: libknet-doc
+Pin: version 1.36-pve1
+Pin-Priority: 990
+
+Package: libknet1t64
+Pin: version 1.36-pve1
+Pin-Priority: 990
+
+Package: liblvm2-dev
+Pin: version 2.03.31-2+pmx1
+Pin-Priority: 990
+
+Package: liblvm2cmd2.03
+Pin: version 2.03.31-2+pmx1
+Pin-Priority: 990
+
+Package: libnozzle-dev
+Pin: version 1.36-pve1
+Pin-Priority: 990
+
+Package: libnozzle1t64
+Pin: version 1.36-pve1
+Pin-Priority: 990
+
+Package: libnss-myhostname
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libnss-mymachines
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libnss-resolve
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libnss-systemd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libnvpair3linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libpam-apparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: libpam-systemd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libpam-zfs
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libproxmox-acme-perl
+Pin: version 1.7.3
+Pin-Priority: 990
+
+Package: libproxmox-acme-plugins
+Pin: version 1.7.3
+Pin-Priority: 990
+
+Package: libproxmox-backup-qemu0
+Pin: version 2.0.4
+Pin-Priority: 990
+
+Package: libproxmox-backup-qemu0-dev
+Pin: version 2.0.4
+Pin-Priority: 990
+
+Package: libproxmox-rs-perl
+Pin: version 0.4.3
+Pin-Priority: 990
+
+Package: libpve-access-control
+Pin: version 9.2.2
+Pin-Priority: 990
+
+Package: libpve-apiclient-perl
+Pin: version 3.4.3
+Pin-Priority: 990
+
+Package: libpve-cluster-api-perl
+Pin: version 9.1.12
+Pin-Priority: 990
+
+Package: libpve-cluster-perl
+Pin: version 9.1.12
+Pin-Priority: 990
+
+Package: libpve-common-perl
+Pin: version 9.2.12
+Pin-Priority: 990
+
+Package: libpve-guest-common-perl
+Pin: version 6.0.11
+Pin-Priority: 990
+
+Package: libpve-http-server-perl
+Pin: version 6.0.7
+Pin-Priority: 990
+
+Package: libpve-network-api-perl
+Pin: version 1.6.10
+Pin-Priority: 990
+
+Package: libpve-network-perl
+Pin: version 1.6.10
+Pin-Priority: 990
+
+Package: libpve-notify-perl
+Pin: version 9.1.12
+Pin-Priority: 990
+
+Package: libpve-rs-perl
+Pin: version 0.16.3
+Pin-Priority: 990
+
+Package: libpve-storage-perl
+Pin: version 9.1.18
+Pin-Priority: 990
+
+Package: libpve-u2f-server-perl
+Pin: version 1.2.1
+Pin-Priority: 990
+
+Package: libquorum-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libquorum5
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: librados-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librados2
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librados2-perl
+Pin: version 1.5.1
+Pin-Priority: 990
+
+Package: libradospp-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libradosstriper-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libradosstriper1
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librbd-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librbd1
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librgw-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librgw2
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: librrd-dev
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: librrd8t64
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: librrdp-perl
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: librrds-perl
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: libsam-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libsam4
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libsgutils2-1.48
+Pin: version 1.48-3+pmx2
+Pin-Priority: 990
+
+Package: libsgutils2-dev
+Pin: version 1.48-3+pmx2
+Pin-Priority: 990
+
+Package: libsqlite3-mod-ceph
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libsqlite3-mod-ceph-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: libsystemd-dev
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libsystemd-shared
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libsystemd0
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libtpms-dev
+Pin: version 0.10.2+pve1
+Pin-Priority: 990
+
+Package: libtpms0
+Pin: version 0.10.2+pve1
+Pin-Priority: 990
+
+Package: libudev-dev
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libudev1
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: libuutil3linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libvotequorum-dev
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libvotequorum8
+Pin: version 3.2.0-pve1
+Pin-Priority: 990
+
+Package: libzfs6linux
+Pin: version 2.3.4-pve1
+Pin-Priority: 990
+
+Package: libzfs7linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libzfsbootenv1linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libzfslinux-dev
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: libzpool6linux
+Pin: version 2.3.4-pve1
+Pin-Priority: 990
+
+Package: libzpool7linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: linux-tools-6.14
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: linux-tools-6.17
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: linux-tools-7.0
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: linux-tools-7.3
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: lua-rrd
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: lua-rrd-dev
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: lvm2
+Pin: version 2.03.31-2+pmx1
+Pin-Priority: 990
+
+Package: lvm2-dbusd
+Pin: version 2.03.31-2+pmx1
+Pin-Priority: 990
+
+Package: lvm2-lockd
+Pin: version 2.03.31-2+pmx1
+Pin-Priority: 990
+
+Package: lxc-pve
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: lxc-pve-dev
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: lxcfs
+Pin: version 7.0.0-pve1
+Pin-Priority: 990
+
+Package: novnc-pve
+Pin: version 1.7.0-3
+Pin-Priority: 990
+
+Package: proxmox-archive-keyring
+Pin: version 4.0
+Pin-Priority: 990
+
+Package: proxmox-auto-install-assistant
+Pin: version 9.2.9
+Pin-Priority: 990
+
+Package: proxmox-backup-client
+Pin: version 4.2.14-1
+Pin-Priority: 990
+
+Package: proxmox-backup-file-restore
+Pin: version 4.2.14-1
+Pin-Priority: 990
+
+Package: proxmox-backup-restore-image
+Pin: version 1.1.0
+Pin-Priority: 990
+
+Package: proxmox-backup-restore-image-debug
+Pin: version 1.1.0
+Pin-Priority: 990
+
+Package: proxmox-default-headers
+Pin: version 2.1.0
+Pin-Priority: 990
+
+Package: proxmox-default-kernel
+Pin: version 2.1.0
+Pin-Priority: 990
+
+Package: proxmox-enterprise-support-keyring
+Pin: version 1.1
+Pin-Priority: 990
+
+Package: proxmox-firewall
+Pin: version 1.2.6
+Pin-Priority: 990
+
+Package: proxmox-firewall-data
+Pin: version 0.1
+Pin-Priority: 990
+
+Package: proxmox-first-boot
+Pin: version 9.2.9
+Pin-Priority: 990
+
+Package: proxmox-grub
+Pin: version 2.12-9+pmx4
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-1-pve
+Pin: version 6.14.11-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-2-pve
+Pin: version 6.14.11-2
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-3-pve
+Pin: version 6.14.11-3
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-4-pve
+Pin: version 6.14.11-4
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-5-pve
+Pin: version 6.14.11-5
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-6-pve
+Pin: version 6.14.11-6
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-7-pve
+Pin: version 6.14.11-7
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-8-pve
+Pin: version 6.14.11-8
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.11-9-pve
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.4-1+deb13u1-pve
+Pin: version 6.14.4-1+deb13u1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.5-1-pve
+Pin: version 6.14.5-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.6-1-pve
+Pin: version 6.14.6-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.8-1-pve
+Pin: version 6.14.8-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.14.8-2-pve
+Pin: version 6.14.8-2
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.1-1-pve
+Pin: version 6.17.1-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-1-pve
+Pin: version 6.17.13-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-10-pve
+Pin: version 6.17.13-10
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-11-pve
+Pin: version 6.17.13-11
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-12-pve
+Pin: version 6.17.13-12
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-13-pve
+Pin: version 6.17.13-13
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-14-pve
+Pin: version 6.17.13-14
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-15-pve
+Pin: version 6.17.13-15
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-16-pve
+Pin: version 6.17.13-16
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-17-pve
+Pin: version 6.17.13-17
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-18-pve
+Pin: version 6.17.13-18
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-19-pve
+Pin: version 6.17.13-19
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-2-pve
+Pin: version 6.17.13-2
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-20-pve
+Pin: version 6.17.13-20
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-21-pve
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-3-pve
+Pin: version 6.17.13-3
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-4-pve
+Pin: version 6.17.13-4
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-5-pve
+Pin: version 6.17.13-5
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-6-pve
+Pin: version 6.17.13-6
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-7-pve
+Pin: version 6.17.13-7
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-8-pve
+Pin: version 6.17.13-8
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.13-9-pve
+Pin: version 6.17.13-9
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.2-1-pve
+Pin: version 6.17.2-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.2-2-pve
+Pin: version 6.17.2-2
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.4-1-pve
+Pin: version 6.17.4-1
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.4-2-pve
+Pin: version 6.17.4-2
+Pin-Priority: 990
+
+Package: proxmox-headers-6.17.9-1-pve
+Pin: version 6.17.9-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.0-1-pve
+Pin: version 7.0.0-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.0-1-rc6-pve
+Pin: version 7.0.0-1~rc6+1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.0-1-rc7-pve
+Pin: version 7.0.0-1~rc7+1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.0-2-pve
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.0-3-pve
+Pin: version 7.0.0-3
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.12-1-pve
+Pin: version 7.0.12-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-1-pve
+Pin: version 7.0.14-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-10-pve
+Pin: version 7.0.14-10
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-11-pve
+Pin: version 7.0.14-11
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-12-pve
+Pin: version 7.0.14-12
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-13-pve
+Pin: version 7.0.14-13
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-14-pve
+Pin: version 7.0.14-14
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-15-pve
+Pin: version 7.0.14-15
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-16-pve
+Pin: version 7.0.14-16
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-17-pve
+Pin: version 7.0.14-17
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-18-pve
+Pin: version 7.0.14-18
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-19-pve
+Pin: version 7.0.14-19
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-2-pve
+Pin: version 7.0.14-2
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-20-pve
+Pin: version 7.0.14-20
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-21-pve
+Pin: version 7.0.14-21
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-22-pve
+Pin: version 7.0.14-22
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-23-pve
+Pin: version 7.0.14-23
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-24-pve
+Pin: version 7.0.14-24
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-25-pve
+Pin: version 7.0.14-25
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-26-pve
+Pin: version 7.0.14-26
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-27-pve
+Pin: version 7.0.14-27
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-28-pve
+Pin: version 7.0.14-28
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-29-pve
+Pin: version 7.0.14-29
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-3-pve
+Pin: version 7.0.14-3
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-30-pve
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-4-pve
+Pin: version 7.0.14-4
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-5-pve
+Pin: version 7.0.14-5
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-6-pve
+Pin: version 7.0.14-6
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-7-pve
+Pin: version 7.0.14-7
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-8-pve
+Pin: version 7.0.14-8
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.14-9-pve
+Pin: version 7.0.14-9
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-1-pve
+Pin: version 7.0.2-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-2-pve
+Pin: version 7.0.2-2
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-3-pve
+Pin: version 7.0.2-3
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-4-pve
+Pin: version 7.0.2-4
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-5-pve
+Pin: version 7.0.2-5
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-6-pve
+Pin: version 7.0.2-6
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.2-7-pve
+Pin: version 7.0.2-7
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.6-1-pve
+Pin: version 7.0.6-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.0.6-2-pve
+Pin: version 7.0.6-2
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3.0-1-pve
+Pin: version 7.3-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3.1-1-pve
+Pin: version 7.3.1-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3.3-1-pve
+Pin: version 7.3.3-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3.4-1-pve
+Pin: version 7.3.4-1
+Pin-Priority: 990
+
+Package: proxmox-headers-7.3.5-1-pve
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-installer
+Pin: version 9.2.9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-1-pve
+Pin: version 6.14.11-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-1-pve-signed
+Pin: version 6.14.11-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-1-pve-signed-template
+Pin: version 6.14.11-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-2-pve
+Pin: version 6.14.11-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-2-pve-signed
+Pin: version 6.14.11-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-2-pve-signed-template
+Pin: version 6.14.11-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-3-pve
+Pin: version 6.14.11-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-3-pve-signed
+Pin: version 6.14.11-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-3-pve-signed-template
+Pin: version 6.14.11-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-4-pve
+Pin: version 6.14.11-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-4-pve-signed
+Pin: version 6.14.11-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-4-pve-signed-template
+Pin: version 6.14.11-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-5-pve
+Pin: version 6.14.11-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-5-pve-signed
+Pin: version 6.14.11-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-5-pve-signed-template
+Pin: version 6.14.11-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-6-pve
+Pin: version 6.14.11-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-6-pve-signed
+Pin: version 6.14.11-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-6-pve-signed-template
+Pin: version 6.14.11-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-7-pve
+Pin: version 6.14.11-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-7-pve-signed
+Pin: version 6.14.11-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-7-pve-signed-template
+Pin: version 6.14.11-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-8-pve
+Pin: version 6.14.11-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-8-pve-signed
+Pin: version 6.14.11-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-8-pve-signed-template
+Pin: version 6.14.11-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-9-pve
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-9-pve-signed
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.11-9-pve-signed-template
+Pin: version 6.14.11-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.4-1+deb13u1-pve
+Pin: version 6.14.4-1+deb13u1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.4-1+deb13u1-pve-signed
+Pin: version 6.14.4-1+deb13u1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.4-1+deb13u1-pve-signed-template
+Pin: version 6.14.4-1+deb13u1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.5-1-pve
+Pin: version 6.14.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.5-1-pve-signed
+Pin: version 6.14.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.5-1-pve-signed-template
+Pin: version 6.14.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.6-1-pve
+Pin: version 6.14.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.6-1-pve-signed
+Pin: version 6.14.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.6-1-pve-signed-template
+Pin: version 6.14.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-1-pve
+Pin: version 6.14.8-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-1-pve-signed
+Pin: version 6.14.8-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-1-pve-signed-template
+Pin: version 6.14.8-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-2-pve
+Pin: version 6.14.8-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-2-pve-signed
+Pin: version 6.14.8-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.14.8-2-pve-signed-template
+Pin: version 6.14.8-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.1-1-pve
+Pin: version 6.17.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.1-1-pve-signed
+Pin: version 6.17.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.1-1-pve-signed-template
+Pin: version 6.17.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-1-pve
+Pin: version 6.17.13-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-1-pve-signed
+Pin: version 6.17.13-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-1-pve-signed-template
+Pin: version 6.17.13-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-10-pve
+Pin: version 6.17.13-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-10-pve-signed
+Pin: version 6.17.13-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-10-pve-signed-template
+Pin: version 6.17.13-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-11-pve
+Pin: version 6.17.13-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-11-pve-signed
+Pin: version 6.17.13-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-11-pve-signed-template
+Pin: version 6.17.13-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-12-pve
+Pin: version 6.17.13-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-12-pve-signed
+Pin: version 6.17.13-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-12-pve-signed-template
+Pin: version 6.17.13-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-13-pve
+Pin: version 6.17.13-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-13-pve-signed
+Pin: version 6.17.13-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-13-pve-signed-template
+Pin: version 6.17.13-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-14-pve
+Pin: version 6.17.13-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-14-pve-signed
+Pin: version 6.17.13-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-14-pve-signed-template
+Pin: version 6.17.13-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-15-pve
+Pin: version 6.17.13-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-15-pve-signed
+Pin: version 6.17.13-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-15-pve-signed-template
+Pin: version 6.17.13-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-16-pve
+Pin: version 6.17.13-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-16-pve-signed
+Pin: version 6.17.13-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-16-pve-signed-template
+Pin: version 6.17.13-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-17-pve
+Pin: version 6.17.13-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-17-pve-signed
+Pin: version 6.17.13-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-17-pve-signed-template
+Pin: version 6.17.13-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-18-pve
+Pin: version 6.17.13-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-18-pve-signed
+Pin: version 6.17.13-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-18-pve-signed-template
+Pin: version 6.17.13-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-19-pve
+Pin: version 6.17.13-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-19-pve-signed
+Pin: version 6.17.13-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-19-pve-signed-template
+Pin: version 6.17.13-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-2-pve
+Pin: version 6.17.13-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-2-pve-signed
+Pin: version 6.17.13-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-2-pve-signed-template
+Pin: version 6.17.13-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-20-pve
+Pin: version 6.17.13-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-20-pve-signed
+Pin: version 6.17.13-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-20-pve-signed-template
+Pin: version 6.17.13-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-21-pve
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-21-pve-signed
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-21-pve-signed-template
+Pin: version 6.17.13-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-3-pve
+Pin: version 6.17.13-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-3-pve-signed
+Pin: version 6.17.13-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-3-pve-signed-template
+Pin: version 6.17.13-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-4-pve
+Pin: version 6.17.13-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-4-pve-signed
+Pin: version 6.17.13-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-4-pve-signed-template
+Pin: version 6.17.13-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-5-pve
+Pin: version 6.17.13-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-5-pve-signed
+Pin: version 6.17.13-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-5-pve-signed-template
+Pin: version 6.17.13-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-6-pve
+Pin: version 6.17.13-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-6-pve-signed
+Pin: version 6.17.13-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-6-pve-signed-template
+Pin: version 6.17.13-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-7-pve
+Pin: version 6.17.13-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-7-pve-signed
+Pin: version 6.17.13-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-7-pve-signed-template
+Pin: version 6.17.13-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-8-pve
+Pin: version 6.17.13-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-8-pve-signed
+Pin: version 6.17.13-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-8-pve-signed-template
+Pin: version 6.17.13-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-9-pve
+Pin: version 6.17.13-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-9-pve-signed
+Pin: version 6.17.13-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.13-9-pve-signed-template
+Pin: version 6.17.13-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-1-pve
+Pin: version 6.17.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-1-pve-signed
+Pin: version 6.17.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-1-pve-signed-template
+Pin: version 6.17.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-2-pve
+Pin: version 6.17.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-2-pve-signed
+Pin: version 6.17.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.2-2-pve-signed-template
+Pin: version 6.17.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-1-pve
+Pin: version 6.17.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-1-pve-signed
+Pin: version 6.17.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-1-pve-signed-template
+Pin: version 6.17.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-2-pve
+Pin: version 6.17.4-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-2-pve-signed
+Pin: version 6.17.4-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.4-2-pve-signed-template
+Pin: version 6.17.4-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.9-1-pve
+Pin: version 6.17.9-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.9-1-pve-signed
+Pin: version 6.17.9-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-6.17.9-1-pve-signed-template
+Pin: version 6.17.9-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-pve
+Pin: version 7.0.0-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-pve-signed
+Pin: version 7.0.0-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-pve-signed-template
+Pin: version 7.0.0-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc6-pve
+Pin: version 7.0.0-1~rc6+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc6-pve-signed
+Pin: version 7.0.0-1~rc6+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc6-pve-signed-template
+Pin: version 7.0.0-1~rc6+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc7-pve
+Pin: version 7.0.0-1~rc7+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc7-pve-signed
+Pin: version 7.0.0-1~rc7+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-1-rc7-pve-signed-template
+Pin: version 7.0.0-1~rc7+1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-2-pve
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-2-pve-signed
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-2-pve-signed-template
+Pin: version 7.0.0-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-3-pve
+Pin: version 7.0.0-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-3-pve-signed
+Pin: version 7.0.0-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.0-3-pve-signed-template
+Pin: version 7.0.0-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.12-1-pve
+Pin: version 7.0.12-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.12-1-pve-signed
+Pin: version 7.0.12-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.12-1-pve-signed-template
+Pin: version 7.0.12-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-1-pve
+Pin: version 7.0.14-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-1-pve-signed
+Pin: version 7.0.14-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-1-pve-signed-template
+Pin: version 7.0.14-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-10-pve
+Pin: version 7.0.14-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-10-pve-signed
+Pin: version 7.0.14-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-10-pve-signed-template
+Pin: version 7.0.14-10
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-11-pve
+Pin: version 7.0.14-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-11-pve-signed
+Pin: version 7.0.14-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-11-pve-signed-template
+Pin: version 7.0.14-11
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-12-pve
+Pin: version 7.0.14-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-12-pve-signed
+Pin: version 7.0.14-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-12-pve-signed-template
+Pin: version 7.0.14-12
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-13-pve
+Pin: version 7.0.14-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-13-pve-signed
+Pin: version 7.0.14-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-13-pve-signed-template
+Pin: version 7.0.14-13
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-14-pve
+Pin: version 7.0.14-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-14-pve-signed
+Pin: version 7.0.14-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-14-pve-signed-template
+Pin: version 7.0.14-14
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-15-pve
+Pin: version 7.0.14-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-15-pve-signed
+Pin: version 7.0.14-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-15-pve-signed-template
+Pin: version 7.0.14-15
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-16-pve
+Pin: version 7.0.14-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-16-pve-signed
+Pin: version 7.0.14-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-16-pve-signed-template
+Pin: version 7.0.14-16
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-17-pve
+Pin: version 7.0.14-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-17-pve-signed
+Pin: version 7.0.14-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-17-pve-signed-template
+Pin: version 7.0.14-17
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-18-pve
+Pin: version 7.0.14-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-18-pve-signed
+Pin: version 7.0.14-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-18-pve-signed-template
+Pin: version 7.0.14-18
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-19-pve
+Pin: version 7.0.14-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-19-pve-signed
+Pin: version 7.0.14-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-19-pve-signed-template
+Pin: version 7.0.14-19
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-2-pve
+Pin: version 7.0.14-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-2-pve-signed
+Pin: version 7.0.14-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-2-pve-signed-template
+Pin: version 7.0.14-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-20-pve
+Pin: version 7.0.14-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-20-pve-signed
+Pin: version 7.0.14-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-20-pve-signed-template
+Pin: version 7.0.14-20
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-21-pve
+Pin: version 7.0.14-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-21-pve-signed
+Pin: version 7.0.14-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-21-pve-signed-template
+Pin: version 7.0.14-21
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-22-pve
+Pin: version 7.0.14-22
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-22-pve-signed
+Pin: version 7.0.14-22
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-22-pve-signed-template
+Pin: version 7.0.14-22
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-23-pve
+Pin: version 7.0.14-23
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-23-pve-signed
+Pin: version 7.0.14-23
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-23-pve-signed-template
+Pin: version 7.0.14-23
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-24-pve
+Pin: version 7.0.14-24
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-24-pve-signed
+Pin: version 7.0.14-24
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-24-pve-signed-template
+Pin: version 7.0.14-24
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-25-pve
+Pin: version 7.0.14-25
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-25-pve-signed
+Pin: version 7.0.14-25
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-25-pve-signed-template
+Pin: version 7.0.14-25
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-26-pve
+Pin: version 7.0.14-26
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-26-pve-signed
+Pin: version 7.0.14-26
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-26-pve-signed-template
+Pin: version 7.0.14-26
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-27-pve
+Pin: version 7.0.14-27
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-27-pve-signed
+Pin: version 7.0.14-27
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-27-pve-signed-template
+Pin: version 7.0.14-27
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-28-pve
+Pin: version 7.0.14-28
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-28-pve-signed
+Pin: version 7.0.14-28
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-28-pve-signed-template
+Pin: version 7.0.14-28
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-29-pve
+Pin: version 7.0.14-29
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-29-pve-signed
+Pin: version 7.0.14-29
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-29-pve-signed-template
+Pin: version 7.0.14-29
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-3-pve
+Pin: version 7.0.14-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-3-pve-signed
+Pin: version 7.0.14-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-3-pve-signed-template
+Pin: version 7.0.14-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-30-pve
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-30-pve-signed
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-30-pve-signed-template
+Pin: version 7.0.14-30
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-4-pve
+Pin: version 7.0.14-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-4-pve-signed
+Pin: version 7.0.14-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-4-pve-signed-template
+Pin: version 7.0.14-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-5-pve
+Pin: version 7.0.14-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-5-pve-signed
+Pin: version 7.0.14-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-5-pve-signed-template
+Pin: version 7.0.14-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-6-pve
+Pin: version 7.0.14-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-6-pve-signed
+Pin: version 7.0.14-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-6-pve-signed-template
+Pin: version 7.0.14-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-7-pve
+Pin: version 7.0.14-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-7-pve-signed
+Pin: version 7.0.14-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-7-pve-signed-template
+Pin: version 7.0.14-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-8-pve
+Pin: version 7.0.14-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-8-pve-signed
+Pin: version 7.0.14-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-8-pve-signed-template
+Pin: version 7.0.14-8
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-9-pve
+Pin: version 7.0.14-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-9-pve-signed
+Pin: version 7.0.14-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.14-9-pve-signed-template
+Pin: version 7.0.14-9
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-1-pve
+Pin: version 7.0.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-1-pve-signed
+Pin: version 7.0.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-1-pve-signed-template
+Pin: version 7.0.2-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-2-pve
+Pin: version 7.0.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-2-pve-signed
+Pin: version 7.0.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-2-pve-signed-template
+Pin: version 7.0.2-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-3-pve
+Pin: version 7.0.2-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-3-pve-signed
+Pin: version 7.0.2-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-3-pve-signed-template
+Pin: version 7.0.2-3
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-4-pve
+Pin: version 7.0.2-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-4-pve-signed
+Pin: version 7.0.2-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-4-pve-signed-template
+Pin: version 7.0.2-4
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-5-pve
+Pin: version 7.0.2-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-5-pve-signed
+Pin: version 7.0.2-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-5-pve-signed-template
+Pin: version 7.0.2-5
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-6-pve
+Pin: version 7.0.2-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-6-pve-signed
+Pin: version 7.0.2-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-6-pve-signed-template
+Pin: version 7.0.2-6
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-7-pve
+Pin: version 7.0.2-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-7-pve-signed
+Pin: version 7.0.2-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.2-7-pve-signed-template
+Pin: version 7.0.2-7
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-1-pve
+Pin: version 7.0.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-1-pve-signed
+Pin: version 7.0.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-1-pve-signed-template
+Pin: version 7.0.6-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-2-pve
+Pin: version 7.0.6-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-2-pve-signed
+Pin: version 7.0.6-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.0.6-2-pve-signed-template
+Pin: version 7.0.6-2
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.0-1-pve
+Pin: version 7.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.0-1-pve-signed
+Pin: version 7.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.0-1-pve-signed-template
+Pin: version 7.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.1-1-pve
+Pin: version 7.3.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.1-1-pve-signed
+Pin: version 7.3.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.1-1-pve-signed-template
+Pin: version 7.3.1-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.3-1-pve
+Pin: version 7.3.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.3-1-pve-signed
+Pin: version 7.3.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.3-1-pve-signed-template
+Pin: version 7.3.3-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.4-1-pve
+Pin: version 7.3.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.4-1-pve-signed
+Pin: version 7.3.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.4-1-pve-signed-template
+Pin: version 7.3.4-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.5-1-pve
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.5-1-pve-signed
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-7.3.5-1-pve-signed-template
+Pin: version 7.3.5-1
+Pin-Priority: 990
+
+Package: proxmox-kernel-helper
+Pin: version 9.2.1
+Pin-Priority: 990
+
+Package: proxmox-kernel-libc-dev
+Pin: version 7.0.14-2
+Pin-Priority: 990
+
+Package: proxmox-mail-forward
+Pin: version 1.2.0
+Pin-Priority: 990
+
+Package: proxmox-mini-journalreader
+Pin: version 1.7
+Pin-Priority: 990
+
+Package: proxmox-offline-mirror
+Pin: version 0.8.0
+Pin-Priority: 990
+
+Package: proxmox-offline-mirror-docs
+Pin: version 0.8.0
+Pin-Priority: 990
+
+Package: proxmox-offline-mirror-helper
+Pin: version 0.8.0
+Pin-Priority: 990
+
+Package: proxmox-rrd-migration-tool
+Pin: version 1.0.5
+Pin-Priority: 990
+
+Package: proxmox-secure-boot-support
+Pin: version 2.0.9
+Pin-Priority: 990
+
+Package: proxmox-shim-unsigned
+Pin: version 16.1-2+pmx1
+Pin-Priority: 990
+
+Package: proxmox-termproxy
+Pin: version 2.1.0
+Pin-Priority: 990
+
+Package: proxmox-ve
+Pin: version 9.2.0
+Pin-Priority: 990
+
+Package: proxmox-vma-to-pbs
+Pin: version 0.1.0
+Pin-Priority: 990
+
+Package: proxmox-websocket-tunnel
+Pin: version 1.0.0
+Pin-Priority: 990
+
+Package: proxmox-widget-toolkit
+Pin: version 5.2.15
+Pin-Priority: 990
+
+Package: pve-cluster
+Pin: version 9.1.12
+Pin-Priority: 990
+
+Package: pve-container
+Pin: version 6.1.24
+Pin-Priority: 990
+
+Package: pve-doc-generator
+Pin: version 9.2.15
+Pin-Priority: 990
+
+Package: pve-docs
+Pin: version 9.2.15
+Pin-Priority: 990
+
+Package: pve-edk2-firmware
+Pin: version 4.2026.08-1
+Pin-Priority: 990
+
+Package: pve-edk2-firmware-aarch64
+Pin: version 4.2026.08-1
+Pin-Priority: 990
+
+Package: pve-edk2-firmware-legacy
+Pin: version 4.2026.08-1
+Pin-Priority: 990
+
+Package: pve-edk2-firmware-ovmf
+Pin: version 4.2026.08-1
+Pin-Priority: 990
+
+Package: pve-edk2-firmware-riscv
+Pin: version 4.2026.08-1
+Pin-Priority: 990
+
+Package: pve-esxi-import-tools
+Pin: version 1.0.1
+Pin-Priority: 990
+
+Package: pve-firewall
+Pin: version 6.0.8
+Pin-Priority: 990
+
+Package: pve-firmware
+Pin: version 3.18-9
+Pin-Priority: 990
+
+Package: pve-ha-manager
+Pin: version 5.2.6
+Pin-Priority: 990
+
+Package: pve-ha-simulator
+Pin: version 5.2.6
+Pin-Priority: 990
+
+Package: pve-headers
+Pin: version 9.2.0
+Pin-Priority: 990
+
+Package: pve-i18n
+Pin: version 3.11.0
+Pin-Priority: 990
+
+Package: pve-lxc-syscalld
+Pin: version 2.0.2
+Pin-Priority: 990
+
+Package: pve-manager
+Pin: version 9.2.32
+Pin-Priority: 990
+
+Package: pve-notify-worker
+Pin: version 1.2.0
+Pin-Priority: 990
+
+Package: pve-nvidia-vgpu-helper
+Pin: version 0.3.1
+Pin-Priority: 990
+
+Package: pve-qemu-kvm
+Pin: version 11.1.3-4
+Pin-Priority: 990
+
+Package: pve-xtermjs
+Pin: version 6.0.0-3
+Pin-Priority: 990
+
+Package: pve-yew-mobile-gui
+Pin: version 0.8.0
+Pin-Priority: 990
+
+Package: pve-yew-mobile-i18n
+Pin: version 3.11.0
+Pin-Priority: 990
+
+Package: pve-zsync
+Pin: version 2.4.0
+Pin-Priority: 990
+
+Package: python3-apparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: python3-ceph
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-ceph-argparse
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-ceph-common
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-cephfs
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-libapparmor
+Pin: version 4.1.1-pmx1
+Pin-Priority: 990
+
+Package: python3-pyzfs
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: python3-rados
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-rbd
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-rgw
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: python3-rrdtool
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: pyzfs-doc
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: qemu-server
+Pin: version 9.2.20
+Pin-Priority: 990
+
+Package: rados-objclass-dev
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: radosgw
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: rbd-fuse
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: rbd-mirror
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: rbd-nbd
+Pin: version 19.2.6-pve4
+Pin-Priority: 990
+
+Package: rrdcached
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: rrdtool
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: rrdtool-tcl
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: ruby-rrd
+Pin: version 1.7.2-4.2+pve5
+Pin-Priority: 990
+
+Package: sg3-utils
+Pin: version 1.48-3+pmx2
+Pin-Priority: 990
+
+Package: sg3-utils-udev
+Pin: version 1.48-3+pmx2
+Pin-Priority: 990
+
+Package: shim-helpers-amd64-signed
+Pin: version 1+16.1+2+pmx1
+Pin-Priority: 990
+
+Package: shim-helpers-amd64-signed-template
+Pin: version 16.1-2+pmx1
+Pin-Priority: 990
+
+Package: shim-signed
+Pin: version 1.51+pmx1+16.1-2+pmx1
+Pin-Priority: 990
+
+Package: shim-signed-common
+Pin: version 1.51+pmx1+16.1-2+pmx1
+Pin-Priority: 990
+
+Package: shim-unsigned
+Pin: version 16.1-2+pmx1
+Pin-Priority: 990
+
+Package: smartmontools
+Pin: version 7.5-pve2
+Pin-Priority: 990
+
+Package: spiceterm
+Pin: version 3.4.2
+Pin-Priority: 990
+
+Package: swtpm
+Pin: version 0.10.2+pve3
+Pin-Priority: 990
+
+Package: swtpm-dev
+Pin: version 0.10.2+pve3
+Pin-Priority: 990
+
+Package: swtpm-libs
+Pin: version 0.10.2+pve3
+Pin-Priority: 990
+
+Package: swtpm-tools
+Pin: version 0.10.2+pve3
+Pin-Priority: 990
+
+Package: systemd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-boot
+Pin: version 257.13-1+pmx1
+Pin-Priority: 990
+
+Package: systemd-boot-efi
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-boot-tools
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-container
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-coredump
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-cryptsetup
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-dev
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-homed
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-journal-remote
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-oomd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-repart
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-resolved
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-standalone-shutdown
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-standalone-sysusers
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-standalone-tmpfiles
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-sysv
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-tests
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-timesyncd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-ukify
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: systemd-userdbd
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: udev
+Pin: version 257.13-1~deb13u1
+Pin-Priority: 990
+
+Package: vncterm
+Pin: version 1.9.2
+Pin-Priority: 990
+
+Package: zfs-initramfs
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: zfs-test
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: zfs-zed
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: zfsutils-linux
+Pin: version 2.4.4-pve1
+Pin-Priority: 990
+
+Package: *
+Pin: release o=Proxmox,n=trixie,c=pve-no-subscription
+Pin-Priority: -1
