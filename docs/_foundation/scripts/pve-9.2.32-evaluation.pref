@@ -1,6 +1,6 @@
 # Approved Proxmox VE 9.2.32 evaluation policy
 # Package versions come from the Proxmox-signed November 24, 2026 package index.
-# Debian, Debian security and the WolfSSL repositories retain their own policies.
+# Debian, Debian security, Ceph Tentacle and the wolfSSL repositories retain their own policies.
 
 Package: amd64-microcode
 Pin: version 3.20251202.1~bpo13+1
@@ -20,106 +20,6 @@ Pin-Priority: 990
 
 Package: apparmor-utils
 Pin: version 4.1.1-pmx1
-Pin-Priority: 990
-
-Package: ceph
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-base
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-common
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-exporter
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-fuse
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-grafana-dashboards
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-immutable-object-cache
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mds
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-cephadm
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-dashboard
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-diskprediction-local
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-k8sevents
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-modules-core
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mgr-rook
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-mon
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-osd
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-prometheus-alerts
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-resource-agents
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-test
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: ceph-volume
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: cephadm
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: cephfs-mirror
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: cephfs-shell
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: cephfs-top
-Pin: version 19.2.6-pve4
 Pin-Priority: 990
 
 Package: chrony
@@ -346,22 +246,6 @@ Package: libapparmor1
 Pin: version 4.1.1-pmx1
 Pin-Priority: 990
 
-Package: libcephfs-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libcephfs-java
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libcephfs-jni
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libcephfs2
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
 Package: libcfg-dev
 Pin: version 3.2.0-pve1
 Pin-Priority: 990
@@ -570,44 +454,8 @@ Package: libquorum5
 Pin: version 3.2.0-pve1
 Pin-Priority: 990
 
-Package: librados-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: librados2
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
 Package: librados2-perl
 Pin: version 1.5.1
-Pin-Priority: 990
-
-Package: libradospp-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libradosstriper-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libradosstriper1
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: librbd-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: librbd1
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: librgw-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: librgw2
-Pin: version 19.2.6-pve4
 Pin-Priority: 990
 
 Package: librrd-dev
@@ -640,14 +488,6 @@ Pin-Priority: 990
 
 Package: libsgutils2-dev
 Pin: version 1.48-3+pmx2
-Pin-Priority: 990
-
-Package: libsqlite3-mod-ceph
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: libsqlite3-mod-ceph-dev
-Pin: version 19.2.6-pve4
 Pin-Priority: 990
 
 Package: libsystemd-dev
@@ -2474,40 +2314,12 @@ Package: python3-apparmor
 Pin: version 4.1.1-pmx1
 Pin-Priority: 990
 
-Package: python3-ceph
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: python3-ceph-argparse
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: python3-ceph-common
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: python3-cephfs
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
 Package: python3-libapparmor
 Pin: version 4.1.1-pmx1
 Pin-Priority: 990
 
 Package: python3-pyzfs
 Pin: version 2.4.4-pve1
-Pin-Priority: 990
-
-Package: python3-rados
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: python3-rbd
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: python3-rgw
-Pin: version 19.2.6-pve4
 Pin-Priority: 990
 
 Package: python3-rrdtool
@@ -2520,26 +2332,6 @@ Pin-Priority: 990
 
 Package: qemu-server
 Pin: version 9.2.20
-Pin-Priority: 990
-
-Package: rados-objclass-dev
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: radosgw
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: rbd-fuse
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: rbd-mirror
-Pin: version 19.2.6-pve4
-Pin-Priority: 990
-
-Package: rbd-nbd
-Pin: version 19.2.6-pve4
 Pin-Priority: 990
 
 Package: rrdcached

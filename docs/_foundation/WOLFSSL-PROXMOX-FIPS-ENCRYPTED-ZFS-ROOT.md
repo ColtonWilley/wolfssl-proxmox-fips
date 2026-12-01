@@ -52,15 +52,16 @@ Save the [Proxmox 9.2.32 evaluation preferences](scripts/pve-9.2.32-evaluation.p
 the [initial cohort checksums](scripts/encrypted-root-9.2.32-SHA256SUMS) and the
 [package selection verifier](scripts/verify-evaluation-selection.py) from this
 guide at `/root/<guide-assets>/`. The preferences select versions from the
-Proxmox-signed 9.2.32 snapshot using the ordinary Proxmox repository. Debian
-and Debian security keep their normal package priorities. Install the
+Proxmox-signed 9.2.32 snapshot using the ordinary Proxmox repository. Debian,
+Debian security and the separate Ceph Tentacle repository keep their normal
+package priorities. Install the
 preferences before updating the fresh Proxmox source. Require Proxmox VE
 9.2.32 as both the installed and candidate version when continuing.
 
 ```sh
 set -euo pipefail
 assets=/root/<guide-assets>
-printf '%s  %s\n' 496ac7ecfbbc5c8ec30accfad89269fbe58894c2ecd6bac35835837f5a6de478 \
+printf '%s  %s\n' 1a3a72fca6305048ce375e2869f64a3aac344f160424c37376c59ab7a5ba0ae4 \
   "$assets/pve-9.2.32-evaluation.pref" | sha256sum --strict -c -
 install -o root -g root -m 0644 "$assets/pve-9.2.32-evaluation.pref" \
   /etc/apt/preferences.d/70-proxmox-9.2.32-evaluation.pref
