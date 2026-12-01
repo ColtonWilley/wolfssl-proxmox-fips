@@ -821,17 +821,83 @@ grep -Fx encrypted-vz-public-persistence-test /var/lib/vz/root-provisioning-publ
 /usr/lib/wolfssl-fips-pve-config/zfs-root-check
 ```
 
- Only ordinary not-yet-configured storage failures identified
-by Foundation may be deferred; any host-root failure blocks acceptance. Once
-accepted, continue the existing new-cluster/Ceph/LUKS/Backup procedures. Root
-preparation has not touched the NVMe. Do not rerun stock `pveceph install` after
-the wolfSSL repository is configured. Use the existing Ceph checks for messenger mode, encrypted OSDs, guest data and
-backup placement after Ceph is configured. Root encryption does not establish
-encryption for every guest volume or external backup staging directory.
+Only ordinary not-yet-configured storage failures identified by Foundation may
+be deferred. Any host-root failure blocks acceptance. Continue to section 10.1
+once the encrypted root is accepted.
 
 The acceptance service is a oneshot without `RemainAfterExit`; inactive after
 successful completion is expected. Require its successful native execution in
 this boot and the independently checked current root, not an active unit state.
+
+### 10.1 Evaluate encrypted Ceph on one node
+
+Use a single monitor, manager and dedicated encrypted OSD for this evaluation.
+The test pool keeps one copy of its data. Loss of the node stops access, and
+loss of the OSD can destroy the data. Use disposable test data and keep any
+recovery copies outside the node.
+
+Confirm that the Ceph packages from section 1 are installed and Ceph is still
+uninitialized. Use a Ceph network and monitor address configured on this node.
+Initialize Ceph with the evaluation pool defaults:
+
+```sh
+pveceph init --network <ceph-network-cidr> --size 1 --min_size 1
+```
+
+Before creating the monitor, set these values in the existing `[global]`
+section of `/etc/pve/ceph.conf`. Preserve the generated FSID and cephx settings.
+
+```ini
+ms_cluster_mode = secure
+ms_service_mode = secure
+ms_client_mode = secure
+ms_mon_cluster_mode = secure
+ms_mon_service_mode = secure
+ms_mon_client_mode = secure
+ms_bind_msgr1 = false
+ms_bind_msgr2 = true
+plugin_crypto_accelerator = crypto_openssl
+mon_allow_pool_size_one = true
+```
+
+Create the monitor and verify that it has quorum and a manager is active. Use
+the node name for the monitor ID. Confirm the monitor advertises its v2 endpoint
+on port 3300 before adding the OSD.
+
+```sh
+pveceph mon create --monid <node-name> --mon-address <ceph-ip>
+ceph mon dump
+ceph status
+```
+
+Identify the dedicated, empty OSD disk by its stable device path and serial.
+Double-check it against both final boot disks. OSD creation consumes the
+selected disk. Create and inspect the encrypted OSD:
+
+```sh
+pveceph osd create <osd-disk> --encrypted 1
+ceph-volume lvm list
+ceph osd tree
+cryptsetup luksDump <osd-luks-device>
+```
+
+Require the OSD to be up and in. Verify the LUKS cipher, key size and
+key derivation parameters in the
+[Ceph guide](../ceph/WOLFSSL-PROXMOX-FIPS-CEPH-DEPLOYMENT.md#3-create-the-cluster-and-encrypted-osds).
+
+Use a dedicated disposable pool. Verify `size` and `min_size` are both 1.
+Require its placement groups to become `active+clean`. Inspect
+`ceph health detail`; `POOL_NO_REDUNDANCY` is expected for this pool, and
+any other health finding must be resolved before acceptance. Keep the
+no-redundancy warning visible.
+
+Register the pool as RBD guest storage using the
+[Ceph storage instructions](../ceph/WOLFSSL-PROXMOX-FIPS-CEPH-DEPLOYMENT.md#4-configure-ceph-storage-clients).
+Place a disposable guest disk on that storage, write known data and read it
+back. After an attended reboot, repeat the encrypted-root checks, verify the
+OSD reactivates and read the same data from the guest disk. Verify secure
+messenger mode and OSD encryption using the Ceph checks. Record the expected
+single-node health warning alongside the verifier output.
 
 ## 11. Maintain an accepted encrypted-root node
 
@@ -879,8 +945,8 @@ reboot
 
 Require the updater to publish the selected pair on both ESPs. Use the
 `wolfSSL encrypted ZFS root` entry in the managed GRUB menu and attend the
-prompt. Repeat section 10 and the Ceph deployment's
-health/data checks before returning the node to service. A successful oneshot
+prompt. Repeat the root and Ceph checks in section 10 before returning the node
+to service. A successful oneshot
 boot service is normally inactive afterward; inspect its native result rather
 than requiring an active service state.
 
