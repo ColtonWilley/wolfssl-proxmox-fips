@@ -860,15 +860,19 @@ plugin_crypto_accelerator = crypto_openssl
 mon_allow_pool_size_one = true
 ```
 
-Create the monitor and verify that it has quorum and a manager is active. Use
-the node name for the monitor ID. Confirm the monitor advertises its v2 endpoint
-on port 3300 before adding the OSD.
+Create the monitor. Use the node name for the monitor ID. Set its advertised
+address to the v2 endpoint on port 3300 before adding the OSD. The example
+uses IPv4.
 
 ```sh
 pveceph mon create --monid <node-name> --mon-address <ceph-ip>
+ceph mon set-addrs <node-name> '[v2:<ceph-ip>:3300]'
+systemctl restart ceph-mon@<node-name>
 ceph mon dump
 ceph status
 ```
+
+Confirm the advertised address, monitor quorum and an active manager.
 
 Identify the dedicated, empty OSD disk by its stable device path and serial.
 Double-check it against both final boot disks. OSD creation consumes the
@@ -897,7 +901,10 @@ Place a disposable guest disk on that storage, write known data and read it
 back. After an attended reboot, repeat the encrypted-root checks, verify the
 OSD reactivates and read the same data from the guest disk. Verify secure
 messenger mode and OSD encryption using the Ceph checks. Record the expected
-single-node health warning alongside the verifier output.
+single-node health warning alongside the verifier output. Check 28 requires
+`HEALTH_OK` and reports a failure while `POOL_NO_REDUNDANCY` is present.
+Require successful root and OSD checks and confirm the named health warning
+is the sole reason for the check 28 failure.
 
 ## 11. Maintain an accepted encrypted-root node
 
