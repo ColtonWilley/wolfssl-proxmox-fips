@@ -866,13 +866,21 @@ uses IPv4.
 
 ```sh
 pveceph mon create --monid <node-name> --mon-address <ceph-ip>
+for setting in ms_cluster_mode ms_service_mode ms_client_mode ms_mon_cluster_mode ms_mon_service_mode ms_mon_client_mode; do
+    ceph config set global "$setting" secure
+done
+ceph config set global ms_bind_msgr1 false
+ceph config set global ms_bind_msgr2 true
+ceph config set global plugin_crypto_accelerator crypto_openssl
 ceph mon set-addrs <node-name> '[v2:<ceph-ip>:3300]'
 systemctl restart ceph-mon@<node-name>
 ceph mon dump
 ceph status
 ```
 
-Confirm the advertised address, monitor quorum and an active manager.
+The cluster verifier reads the monitor configuration database. The `ceph config set`
+commands keep that database aligned with the bootstrap file. Confirm the advertised
+address, monitor quorum and an active manager.
 
 Identify the dedicated, empty OSD disk by its stable device path and serial.
 Double-check it against both final boot disks. OSD creation consumes the
@@ -899,9 +907,10 @@ Register the pool as RBD guest storage using the
 [Ceph storage instructions](../ceph/WOLFSSL-PROXMOX-FIPS-CEPH-DEPLOYMENT.md#4-configure-ceph-storage-clients).
 Place a disposable guest disk on that storage, write known data and read it
 back. After an attended reboot, repeat the encrypted-root checks, verify the
-OSD reactivates and read the same data from the guest disk. Verify secure
-messenger mode and OSD encryption using the Ceph checks. Record the expected
-single-node health warning alongside the verifier output. Check 28 requires
+OSD reactivates and read the same data from the guest disk. Run
+`wolfssl-fips-pve-verify --ceph-cluster` to verify secure messenger mode and OSD
+encryption. Record the expected single-node health warning alongside the verifier
+output. Check 28 requires
 `HEALTH_OK` and reports a failure while `POOL_NO_REDUNDANCY` is present.
 Require successful root and OSD checks and confirm the named health warning
 is the sole reason for the check 28 failure.
