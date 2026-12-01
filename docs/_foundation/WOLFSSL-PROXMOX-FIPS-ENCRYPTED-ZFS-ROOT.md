@@ -864,15 +864,15 @@ do not rerun its disabled-source policy or provisioning probe checks on active r
 
 After APT completes, run the normal updater explicitly, including after a
 common-config-only upgrade. The root file triggers do not watch the common
-checker path; until the recorded package inventory is refreshed, strict root
-checking correctly reports that its installed package changed.
+checker path. The updater checks the new boot image and publishes the selected
+pair on both ESPs. After reboot, the root checker can match the new image to the
+current boot receipt.
 
 ```sh
 set -euo pipefail
 package_audit=$(dpkg --audit)
 test -z "$package_audit"
 /usr/lib/wolfssl-fips-zfs-root/update-cohort
-/usr/lib/wolfssl-fips-pve-config/zfs-root-check
 proxmox-boot-tool status
 reboot
 ```
@@ -889,16 +889,17 @@ inspect the package, prior boot selection and ESP state before rebooting. Correc
 the reported cause and resume ordinary configuration:
 
 ```sh
+set -euo pipefail
 dpkg --audit
 dpkg --configure wolfssl-fips-pve-zfs-root
 /usr/lib/wolfssl-fips-zfs-root/update-cohort
-/usr/lib/wolfssl-fips-pve-config/zfs-root-check
+proxmox-boot-tool status
 ```
 
 Keep the accepted recovery pair and matching signed module packages. When the
 managed menu offers `wolfSSL encrypted ZFS root recovery`, that entry boots the
 saved pair with the same attended prompt. Use it to recover access and repair
-the package transaction. Return to the normal entry and repeat section 10 before
+the package transaction. Reboot using the normal entry and repeat section 10 before
 resuming service. Leave kernel selection and menu files under package management
 while this root policy is active.
 
