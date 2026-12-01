@@ -663,7 +663,7 @@ test "$actual_devices" = "$expected_devices"
 test "$(blkid -s UUID -o value "${target_a}-part2")" != \
      "$(blkid -s UUID -o value "${target_b}-part2")"
 for esp in "${target_a}-part2" "${target_b}-part2"; do
-  test "$(blockdev --getsize64 "$esp")" = 536870912
+  test "$(blockdev --getsize64 "$esp")" = 1073741824
   test "$(lsblk --noheadings --nodeps -o FSTYPE "$esp")" = vfat
   test "$(lsblk --noheadings --nodeps -o PARTTYPE "$esp")" = c12a7328-f81f-11d2-ba4b-00a0c93ec93b
   test "$(lsblk --pairs --bytes --nodeps --noheadings -o UUID,SIZE,FSTYPE,PARTTYPE "$esp")" = \
